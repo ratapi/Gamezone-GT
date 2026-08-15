@@ -1,0 +1,6761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameZone GT | Tienda Gamer</title>
+
+    <style>
+
+        /* =========================================================
+           VARIABLES
+        ========================================================= */
+
+        :root {
+
+            --background: #080a10;
+            --background-secondary: #0f131c;
+            --card: #151a25;
+            --card-secondary: #1a2030;
+
+            --text: #f5f7ff;
+            --muted: #9ba4b8;
+
+            --cyan: #00e5ff;
+            --cyan-dark: #00a9bd;
+
+            --purple: #8b5cf6;
+            --pink: #ec4899;
+
+            --green: #22c55e;
+            --yellow: #facc15;
+            --red: #ef4444;
+
+            --border: rgba(255,255,255,0.08);
+
+            --shadow: 0 20px 60px rgba(0,0,0,0.35);
+
+        }
+
+
+        /* =========================================================
+           GENERAL
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(0,229,255,0.08),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at top left,
+                    rgba(139,92,246,0.07),
+                    transparent 30%
+                ),
+
+                var(--background);
+
+            color: var(--text);
+
+            min-height: 100vh;
+
+        }
+
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+
+        button {
+            cursor: pointer;
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* =========================================================
+           TOP BAR
+        ========================================================= */
+
+        .topbar {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--cyan),
+                    var(--purple),
+                    var(--pink)
+                );
+
+            color: #050509;
+
+            text-align: center;
+
+            padding: 8px 15px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+        }
+
+
+        /* =========================================================
+           HEADER
+        ========================================================= */
+
+        header {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            background:
+                rgba(8,10,16,0.94);
+
+            backdrop-filter: blur(18px);
+
+            border-bottom:
+                1px solid var(--border);
+
+        }
+
+
+        .nav {
+
+            width: min(1400px, 94%);
+
+            min-height: 74px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 21px;
+
+            font-weight: 900;
+
+            white-space: nowrap;
+
+        }
+
+
+        .logo-mark {
+
+            width: 42px;
+
+            height: 42px;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--cyan),
+                    var(--purple)
+                );
+
+            display: grid;
+
+            place-items: center;
+
+            color: #02070a;
+
+            font-size: 11px;
+
+            font-weight: 900;
+
+            box-shadow:
+                0 0 30px rgba(0,229,255,0.25);
+
+        }
+
+
+        .logo span {
+            color: var(--cyan);
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+
+        }
+
+
+        .nav-links a {
+
+            color: #d9deeb;
+
+            font-size: 14px;
+
+            transition: 0.25s;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: var(--cyan);
+
+        }
+
+
+        .nav-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+        }
+
+
+        .icon-button {
+
+            width: 44px;
+
+            height: 44px;
+
+            border:
+                1px solid var(--border);
+
+            background:
+                var(--card);
+
+            color: white;
+
+            border-radius: 12px;
+
+            position: relative;
+
+        }
+
+
+        .icon-button:hover {
+
+            border-color:
+                rgba(0,229,255,0.45);
+
+        }
+
+
+        .badge {
+
+            position: absolute;
+
+            right: -5px;
+
+            top: -6px;
+
+            min-width: 19px;
+
+            height: 19px;
+
+            padding: 0 5px;
+
+            border-radius: 50px;
+
+            background:
+                var(--pink);
+
+            color: white;
+
+            font-size: 10px;
+
+            display: grid;
+
+            place-items: center;
+
+            font-weight: 900;
+
+        }
+
+
+        .primary-button {
+
+            border: none;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--cyan),
+                    #0ea5e9
+                );
+
+            color: #031016;
+
+            font-weight: 900;
+
+            padding: 12px 18px;
+
+            border-radius: 11px;
+
+            transition: 0.25s;
+
+        }
+
+
+        .primary-button:hover {
+
+            transform:
+                translateY(-2px);
+
+        }
+
+
+        .secondary-button {
+
+            border:
+                1px solid var(--border);
+
+            background:
+                var(--card);
+
+            color: white;
+
+            padding: 12px 18px;
+
+            border-radius: 11px;
+
+            font-weight: bold;
+
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+
+            width: min(1400px, 94%);
+
+            margin: auto;
+
+            padding:
+                85px 0 65px;
+
+            display: grid;
+
+            grid-template-columns:
+                1.1fr 0.9fr;
+
+            gap: 45px;
+
+            align-items: center;
+
+        }
+
+
+        .hero-label {
+
+            display: inline-block;
+
+            padding: 8px 12px;
+
+            background:
+                rgba(0,229,255,0.08);
+
+            border:
+                1px solid rgba(0,229,255,0.25);
+
+            color:
+                var(--cyan);
+
+            border-radius: 50px;
+
+            font-size: 12px;
+
+            font-weight: 900;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .hero h1 {
+
+            font-size:
+                clamp(
+                    42px,
+                    6vw,
+                    78px
+                );
+
+            line-height: 0.96;
+
+            margin-bottom: 23px;
+
+        }
+
+
+        .hero h1 span {
+
+            display: block;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--cyan),
+                    var(--purple),
+                    var(--pink)
+                );
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            color: transparent;
+
+        }
+
+
+        .hero-description {
+
+            color: var(--muted);
+
+            font-size: 18px;
+
+            line-height: 1.7;
+
+            max-width: 650px;
+
+            margin-bottom: 27px;
+
+        }
+
+
+        .hero-buttons {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+        }
+
+
+        .hero-stats {
+
+            display: flex;
+
+            gap: 35px;
+
+            margin-top: 35px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .hero-stat strong {
+
+            display: block;
+
+            font-size: 25px;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .hero-stat span {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+        }
+
+
+        .hero-visual {
+
+            min-height: 430px;
+
+            border-radius: 30px;
+
+            border:
+                1px solid var(--border);
+
+            background:
+
+                radial-gradient(
+                    circle at 50% 30%,
+                    rgba(0,229,255,0.13),
+                    transparent 30%
+                ),
+
+                linear-gradient(
+                    145deg,
+                    #151c29,
+                    #0b0e15
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+        .hero-screen {
+
+            width: 78%;
+
+            height: 225px;
+
+            border:
+                8px solid #273042;
+
+            border-radius: 18px;
+
+            background:
+
+                radial-gradient(
+                    circle at center,
+                    rgba(0,229,255,0.18),
+                    transparent 20%
+                ),
+
+                linear-gradient(
+                    145deg,
+                    #07111b,
+                    #141a29
+                );
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.55),
+                0 0 50px rgba(0,229,255,0.10);
+
+            display: grid;
+
+            place-items: center;
+
+            color: var(--cyan);
+
+            letter-spacing: 4px;
+
+            font-weight: 900;
+
+            font-size: 22px;
+
+        }
+
+
+        .floating-card {
+
+            position: absolute;
+
+            background:
+                rgba(17,22,33,0.92);
+
+            backdrop-filter:
+                blur(10px);
+
+            border:
+                1px solid var(--border);
+
+            padding:
+                14px 16px;
+
+            border-radius: 14px;
+
+            box-shadow: var(--shadow);
+
+        }
+
+
+        .floating-card.left {
+
+            top: 28px;
+
+            left: 20px;
+
+        }
+
+
+        .floating-card.right {
+
+            bottom: 28px;
+
+            right: 20px;
+
+        }
+
+
+        .floating-card strong {
+
+            display: block;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .floating-card span {
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================================================
+           SECTIONS
+        ========================================================= */
+
+        .section {
+
+            padding: 85px 0;
+
+        }
+
+
+        .container {
+
+            width: min(1400px, 94%);
+
+            margin: auto;
+
+        }
+
+
+        .section-heading {
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .section-title {
+
+            font-size: 38px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .section-subtitle {
+
+            color: var(--muted);
+
+            line-height: 1.6;
+
+            max-width: 750px;
+
+        }
+
+
+        /* =========================================================
+           CATEGORIES
+        ========================================================= */
+
+        .categories {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(6, 1fr);
+
+            gap: 15px;
+
+        }
+
+
+        .category-card {
+
+            padding: 25px 15px;
+
+            text-align: center;
+
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    var(--card),
+                    #10141c
+                );
+
+            border:
+                1px solid var(--border);
+
+            transition: 0.25s;
+
+            cursor: pointer;
+
+        }
+
+
+        .category-card:hover {
+
+            transform:
+                translateY(-7px);
+
+            border-color:
+                rgba(0,229,255,0.40);
+
+        }
+
+
+        .category-icon {
+
+            font-size: 13px;
+
+            font-weight: 900;
+
+            letter-spacing: 1px;
+
+            color:
+                var(--cyan);
+
+            border:
+                1px solid rgba(0,229,255,0.25);
+
+            background:
+                rgba(0,229,255,0.06);
+
+            border-radius: 10px;
+
+            padding: 12px 8px;
+
+            display: inline-block;
+
+            margin-bottom: 13px;
+
+        }
+
+
+        .category-card h3 {
+
+            font-size: 15px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .category-card p {
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================================================
+           BENEFITS
+        ========================================================= */
+
+        .benefits {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+        }
+
+
+        .benefit {
+
+            background: var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 17px;
+
+            padding: 25px;
+
+        }
+
+
+        .benefit-icon {
+
+            font-size: 13px;
+
+            letter-spacing: 1px;
+
+            color: var(--cyan);
+
+            font-weight: 900;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .benefit h3 {
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .benefit p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* =========================================================
+           SHOP TOOLS
+        ========================================================= */
+
+        .shop-tools {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .search-box {
+
+            flex: 1;
+
+            min-width: 250px;
+
+            position: relative;
+
+        }
+
+
+        .search-box input {
+
+            width: 100%;
+
+            height: 48px;
+
+            padding:
+                0 15px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 11px;
+
+            background:
+                var(--card);
+
+            color: white;
+
+            outline: none;
+
+        }
+
+
+        .search-box input:focus {
+
+            border-color:
+                var(--cyan);
+
+        }
+
+
+        .filter {
+
+            min-width: 180px;
+
+            height: 48px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 11px;
+
+            background:
+                var(--card);
+
+            color: white;
+
+            padding:
+                0 14px;
+
+        }
+
+
+        /* =========================================================
+           PRODUCTS
+        ========================================================= */
+
+        .product-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        .product-card {
+
+            overflow: hidden;
+
+            border-radius: 19px;
+
+            background:
+                var(--card);
+
+            border:
+                1px solid var(--border);
+
+            transition: 0.25s;
+
+        }
+
+
+        .product-card:hover {
+
+            transform:
+                translateY(-6px);
+
+            box-shadow:
+                var(--shadow);
+
+        }
+
+
+        .product-image {
+
+            height: 230px;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow: hidden;
+
+            background:
+
+                radial-gradient(
+                    circle,
+                    rgba(0,229,255,0.12),
+                    transparent 35%
+                ),
+
+                linear-gradient(
+                    145deg,
+                    #1b2230,
+                    #0d1017
+                );
+
+        }
+
+
+        .product-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+            padding: 18px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .product-card:hover
+        .product-image img {
+
+            transform:
+                scale(1.06);
+
+        }
+
+
+        .product-label {
+
+            position: absolute;
+
+            top: 12px;
+
+            left: 12px;
+
+            z-index: 3;
+
+            padding:
+                6px 9px;
+
+            border-radius: 50px;
+
+            background:
+                var(--pink);
+
+            color: white;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+        }
+
+
+        .favorite-button {
+
+            position: absolute;
+
+            right: 12px;
+
+            top: 12px;
+
+            z-index: 3;
+
+            width: 38px;
+
+            height: 38px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 50%;
+
+            background:
+                rgba(7,9,14,0.75);
+
+            color: white;
+
+            font-size: 12px;
+
+        }
+
+
+        .favorite-button.active {
+
+            color:
+                var(--pink);
+
+        }
+
+
+        .product-content {
+
+            padding: 20px;
+
+        }
+
+
+        .product-category {
+
+            color: var(--cyan);
+
+            text-transform: uppercase;
+
+            font-size: 10px;
+
+            letter-spacing: 1px;
+
+            font-weight: 900;
+
+        }
+
+
+        .product-title {
+
+            font-size: 18px;
+
+            margin:
+                8px 0;
+
+        }
+
+
+        .product-description {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            min-height: 58px;
+
+        }
+
+
+        .product-rating {
+
+            color:
+                var(--yellow);
+
+            margin:
+                12px 0;
+
+            font-size: 13px;
+
+        }
+
+
+        .product-rating span {
+
+            color: #7f879b;
+
+        }
+
+
+        .product-price {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .price {
+
+            font-size: 24px;
+
+            font-weight: 900;
+
+        }
+
+
+        .old-price {
+
+            color: #687084;
+
+            text-decoration:
+                line-through;
+
+            font-size: 12px;
+
+        }
+
+
+        .product-actions {
+
+            display: flex;
+
+            gap: 7px;
+
+        }
+
+
+        .add-to-cart {
+
+            flex: 1;
+
+            border: none;
+
+            border-radius: 10px;
+
+            padding: 12px;
+
+            background:
+                var(--cyan);
+
+            color: #031016;
+
+            font-weight: 900;
+
+        }
+
+
+        .quick-view {
+
+            width: 50px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 10px;
+
+            background:
+                var(--card-secondary);
+
+            color: white;
+
+        }
+
+
+        /* =========================================================
+           PACKAGES
+        ========================================================= */
+
+        .bundle-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        .bundle-card {
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    var(--card),
+                    #10141c
+                );
+
+            transition: 0.25s;
+
+        }
+
+
+        .bundle-card:hover {
+
+            transform:
+                translateY(-6px);
+
+            border-color:
+                rgba(139,92,246,0.4);
+
+        }
+
+
+        .bundle-image {
+
+            height: 220px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(139,92,246,0.15),
+                    transparent 35%
+                ),
+
+                #0c1018;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+
+        .bundle-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+            padding: 15px;
+
+        }
+
+
+        .bundle-content {
+
+            padding: 22px;
+
+        }
+
+
+        .bundle-tag {
+
+            display: inline-block;
+
+            padding: 6px 10px;
+
+            border-radius: 50px;
+
+            background:
+                rgba(236,72,153,0.10);
+
+            border:
+                1px solid rgba(236,72,153,0.25);
+
+            color:
+                #ff80a8;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            margin-bottom: 11px;
+
+        }
+
+
+        .bundle-content h3 {
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .bundle-content > p {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            margin-bottom: 14px;
+
+        }
+
+
+        .bundle-items {
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .bundle-items div {
+
+            padding: 7px 0;
+
+            font-size: 13px;
+
+            color: #c6cad6;
+
+            border-bottom:
+                1px solid var(--border);
+
+        }
+
+
+        .bundle-price {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .bundle-price strong {
+
+            font-size: 25px;
+
+        }
+
+
+        .bundle-price span {
+
+            color: #687084;
+
+            text-decoration:
+                line-through;
+
+            font-size: 12px;
+
+        }
+
+
+        .bundle-saving {
+
+            color: var(--green);
+
+            font-size: 12px;
+
+            font-weight: 900;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .bundle-button {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background:
+                var(--purple);
+
+            color: white;
+
+            font-weight: 900;
+
+        }
+
+
+        /* =========================================================
+           PROMOTION
+        ========================================================= */
+
+        .promotion-box {
+
+            padding: 35px;
+
+            border-radius: 25px;
+
+            border:
+                1px solid rgba(0,229,255,0.2);
+
+            background:
+
+                radial-gradient(
+                    circle at top right,
+                    rgba(236,72,153,0.10),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at bottom left,
+                    rgba(0,229,255,0.08),
+                    transparent 30%
+                ),
+
+                var(--card);
+
+            display: grid;
+
+            grid-template-columns:
+                1fr auto;
+
+            gap: 20px;
+
+            align-items: center;
+
+        }
+
+
+        .promotion-box h2 {
+
+            font-size: 35px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .promotion-box p {
+
+            color: var(--muted);
+
+            line-height: 1.6;
+
+            max-width: 700px;
+
+        }
+
+
+        .countdown {
+
+            display: flex;
+
+            gap: 8px;
+
+            margin-top: 20px;
+
+        }
+
+
+        .time-box {
+
+            min-width: 68px;
+
+            padding: 11px 7px;
+
+            text-align: center;
+
+            border-radius: 10px;
+
+            background:
+                #0d1119;
+
+            border:
+                1px solid var(--border);
+
+        }
+
+
+        .time-box strong {
+
+            display: block;
+
+            font-size: 21px;
+
+        }
+
+
+        .time-box span {
+
+            color: var(--muted);
+
+            font-size: 9px;
+
+        }
+
+
+        /* =========================================================
+           GAME
+        ========================================================= */
+
+        .game-wrapper {
+
+            display: grid;
+
+            grid-template-columns:
+                0.9fr 1.1fr;
+
+            gap: 22px;
+
+        }
+
+
+        .game-info,
+        .game-box {
+
+            background:
+                var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 24px;
+
+        }
+
+
+        .game-info {
+
+            padding: 35px;
+
+        }
+
+
+        .game-label {
+
+            display: inline-block;
+
+            padding: 7px 11px;
+
+            background:
+                rgba(139,92,246,0.10);
+
+            color:
+                #b79cff;
+
+            border:
+                1px solid rgba(139,92,246,0.25);
+
+            border-radius: 50px;
+
+            font-size: 11px;
+
+            font-weight: 900;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .game-info h2 {
+
+            font-size: 37px;
+
+            margin-bottom: 14px;
+
+        }
+
+
+        .game-info p {
+
+            color: var(--muted);
+
+            line-height: 1.65;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .game-rules {
+
+            display: grid;
+
+            gap: 8px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .game-rule {
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            background:
+                #0d1119;
+
+            color: #c8cedb;
+
+            font-size: 13px;
+
+        }
+
+
+        .game-box {
+
+            padding: 20px;
+
+        }
+
+
+        .game-top {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .game-stat {
+
+            padding:
+                9px 14px;
+
+            border-radius: 10px;
+
+            background:
+                #0d1119;
+
+            border:
+                1px solid var(--border);
+
+        }
+
+
+        .game-stat span {
+
+            color: var(--muted);
+
+            margin-right: 5px;
+
+        }
+
+
+        #gameCanvas {
+
+            width: 100%;
+
+            height: 410px;
+
+            display: block;
+
+            border-radius: 17px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #0e131d,
+                    #080a10
+                );
+
+            border:
+                1px solid var(--border);
+
+            cursor: crosshair;
+
+        }
+
+
+        .game-message {
+
+            text-align: center;
+
+            min-height: 25px;
+
+            padding-top: 11px;
+
+            font-weight: 900;
+
+        }
+
+
+        .coupon-result {
+
+            display: none;
+
+            margin-top: 15px;
+
+            padding: 16px;
+
+            border-radius: 13px;
+
+            background:
+                rgba(34,197,94,0.08);
+
+            border:
+                1px solid rgba(34,197,94,0.25);
+
+            text-align: center;
+
+        }
+
+
+        .coupon-result strong {
+
+            color: var(--green);
+
+            font-size: 24px;
+
+        }
+
+
+        /* =========================================================
+           REVIEWS
+        ========================================================= */
+
+        .reviews {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+        }
+
+
+        .review {
+
+            background:
+                var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 17px;
+
+            padding: 25px;
+
+        }
+
+
+        .review-stars {
+
+            color: var(--yellow);
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .review-text {
+
+            color: #c3c8d6;
+
+            line-height: 1.65;
+
+            font-size: 14px;
+
+        }
+
+
+        .reviewer {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            margin-top: 20px;
+
+        }
+
+
+        .avatar {
+
+            width: 42px;
+
+            height: 42px;
+
+            border-radius: 50%;
+
+            display: grid;
+
+            place-items: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--cyan),
+                    var(--purple)
+                );
+
+            color: #020608;
+
+            font-weight: 900;
+
+            font-size: 12px;
+
+        }
+
+
+        .reviewer span {
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            display: block;
+
+            margin-top: 3px;
+
+        }
+
+
+        /* =========================================================
+           FAQ
+        ========================================================= */
+
+        .faq {
+
+            max-width: 900px;
+
+            margin: auto;
+
+        }
+
+
+        .faq-item {
+
+            background:
+                var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 15px;
+
+            margin-bottom: 10px;
+
+            overflow: hidden;
+
+        }
+
+
+        .faq-question {
+
+            border: none;
+
+            width: 100%;
+
+            background: transparent;
+
+            color: white;
+
+            text-align: left;
+
+            padding: 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            font-weight: 900;
+
+        }
+
+
+        .faq-answer {
+
+            display: none;
+
+            padding:
+                0 20px 20px;
+
+            color: var(--muted);
+
+            line-height: 1.6;
+
+            font-size: 14px;
+
+        }
+
+
+        .faq-item.open .faq-answer {
+
+            display: block;
+
+        }
+
+
+        /* =========================================================
+           NEWSLETTER
+        ========================================================= */
+
+        .newsletter {
+
+            padding: 55px 30px;
+
+            border-radius: 25px;
+
+            text-align: center;
+
+            border:
+                1px solid var(--border);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0,229,255,0.07),
+                    rgba(139,92,246,0.07)
+                );
+
+        }
+
+
+        .newsletter h2 {
+
+            font-size: 35px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .newsletter p {
+
+            color: var(--muted);
+
+        }
+
+
+        .newsletter-form {
+
+            display: flex;
+
+            gap: 8px;
+
+            max-width: 600px;
+
+            margin:
+                24px auto 0;
+
+        }
+
+
+        .newsletter-form input {
+
+            flex: 1;
+
+            height: 50px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 11px;
+
+            background:
+                #0d1119;
+
+            color: white;
+
+            padding:
+                0 15px;
+
+            outline: none;
+
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+
+            background:
+                #05070b;
+
+            border-top:
+                1px solid var(--border);
+
+            margin-top: 80px;
+
+            padding:
+                55px 0 25px;
+
+        }
+
+
+        .footer-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                2fr 1fr 1fr 1fr;
+
+            gap: 35px;
+
+        }
+
+
+        .footer-column h3 {
+
+            font-size: 14px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .footer-column p,
+        .footer-column a {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.9;
+
+            display: block;
+
+        }
+
+
+        .footer-column a:hover {
+
+            color: var(--cyan);
+
+        }
+
+
+        .footer-bottom {
+
+            margin-top: 30px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid var(--border);
+
+            text-align: center;
+
+            color: #697084;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =========================================================
+           CART
+        ========================================================= */
+
+        .cart-panel {
+
+            position: fixed;
+
+            top: 0;
+
+            right: -450px;
+
+            width: 430px;
+
+            max-width: 100%;
+
+            height: 100vh;
+
+            z-index: 2500;
+
+            background:
+                #0c1018;
+
+            border-left:
+                1px solid var(--border);
+
+            box-shadow:
+                -20px 0 60px rgba(0,0,0,0.45);
+
+            transition: 0.35s;
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+        .cart-panel.show {
+
+            right: 0;
+
+        }
+
+
+        .cart-header {
+
+            padding: 20px;
+
+            border-bottom:
+                1px solid var(--border);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+
+        .cart-close {
+
+            width: 38px;
+
+            height: 38px;
+
+            border:
+                1px solid var(--border);
+
+            background:
+                var(--card);
+
+            color: white;
+
+            border-radius: 10px;
+
+        }
+
+
+        .cart-list {
+
+            flex: 1;
+
+            overflow-y: auto;
+
+            padding: 20px;
+
+        }
+
+
+        .empty-cart {
+
+            text-align: center;
+
+            padding: 80px 20px;
+
+            color: var(--muted);
+
+        }
+
+
+        .cart-item {
+
+            display: grid;
+
+            grid-template-columns:
+                60px 1fr;
+
+            gap: 12px;
+
+            padding:
+                14px 0;
+
+            border-bottom:
+                1px solid var(--border);
+
+        }
+
+
+        .cart-thumbnail {
+
+            width: 60px;
+
+            height: 60px;
+
+            border-radius: 11px;
+
+            background:
+                #161c28;
+
+            overflow: hidden;
+
+            display: grid;
+
+            place-items: center;
+
+        }
+
+
+        .cart-thumbnail img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+            padding: 5px;
+
+        }
+
+
+        .cart-name {
+
+            font-weight: 900;
+
+            font-size: 13px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .cart-price {
+
+            color: var(--cyan);
+
+            font-size: 13px;
+
+        }
+
+
+        .quantity-row {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            margin-top: 9px;
+
+        }
+
+
+        .quantity-row button {
+
+            width: 29px;
+
+            height: 29px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 7px;
+
+            background:
+                #171c28;
+
+            color: white;
+
+        }
+
+
+        .quantity-row span {
+
+            min-width: 20px;
+
+            text-align: center;
+
+        }
+
+
+        .remove-button {
+
+            margin-left: auto;
+
+            width: auto !important;
+
+            color: #ff7086 !important;
+
+            background:
+                transparent !important;
+
+            border: none !important;
+
+        }
+
+
+        .cart-summary {
+
+            padding: 20px;
+
+            border-top:
+                1px solid var(--border);
+
+            background:
+                #090d14;
+
+        }
+
+
+        .summary-row {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .summary-total {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-top: 15px;
+
+            font-size: 22px;
+
+            font-weight: 900;
+
+        }
+
+
+        .coupon-row {
+
+            display: flex;
+
+            gap: 7px;
+
+            margin-top: 15px;
+
+        }
+
+
+        .coupon-row input {
+
+            flex: 1;
+
+            min-width: 0;
+
+            height: 42px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 9px;
+
+            background:
+                #121721;
+
+            color: white;
+
+            padding:
+                0 11px;
+
+            outline: none;
+
+        }
+
+
+        .coupon-row button {
+
+            border: none;
+
+            border-radius: 9px;
+
+            background:
+                var(--purple);
+
+            color: white;
+
+            padding:
+                0 13px;
+
+            font-weight: 900;
+
+        }
+
+
+        /* =========================================================
+           MODAL
+        ========================================================= */
+
+        .modal-overlay {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 3500;
+
+            background:
+                rgba(0,0,0,0.75);
+
+            backdrop-filter:
+                blur(8px);
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+        }
+
+
+        .modal-overlay.show {
+
+            display: flex;
+
+        }
+
+
+        .modal {
+
+            width:
+                min(760px, 100%);
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            position: relative;
+
+            background:
+                #111620;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 24px;
+
+            padding: 25px;
+
+        }
+
+
+        .modal-close {
+
+            position: absolute;
+
+            right: 14px;
+
+            top: 14px;
+
+            width: 38px;
+
+            height: 38px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 50%;
+
+            background:
+                var(--card);
+
+            color: white;
+
+        }
+
+
+        .modal-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                0.9fr 1.1fr;
+
+            gap: 25px;
+
+        }
+
+
+        .modal-image {
+
+            min-height: 300px;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            background:
+                #0b1017;
+
+            display: grid;
+
+            place-items: center;
+
+        }
+
+
+        .modal-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+            padding: 20px;
+
+        }
+
+
+        .modal-description {
+
+            color: var(--muted);
+
+            line-height: 1.7;
+
+            margin:
+                14px 0 18px;
+
+        }
+
+
+        /* =========================================================
+           TOAST
+        ========================================================= */
+
+        .toast {
+
+            position: fixed;
+
+            right: 24px;
+
+            bottom: 24px;
+
+            z-index: 5000;
+
+            min-width: 280px;
+
+            padding:
+                15px 18px;
+
+            border-radius: 13px;
+
+            background:
+                #151b26;
+
+            border:
+                1px solid var(--border);
+
+            border-left:
+                4px solid var(--cyan);
+
+            box-shadow:
+                var(--shadow);
+
+            transform:
+                translateY(130%);
+
+            opacity: 0;
+
+            transition: 0.3s;
+
+        }
+
+
+        .toast.show {
+
+            transform:
+                translateY(0);
+
+            opacity: 1;
+
+        }
+
+
+        .toast strong {
+
+            display: block;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .toast span {
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media(max-width:1150px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .categories {
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+            .product-grid {
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+            .benefits {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .game-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .bundle-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media(max-width:760px) {
+
+            .hero {
+                padding-top: 55px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .categories {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .product-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .reviews {
+                grid-template-columns: 1fr;
+            }
+
+            .promotion-box {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .modal-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media(max-width:520px) {
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .logo-mark {
+                width: 36px;
+                height: 36px;
+            }
+
+            .nav-actions .primary-button {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-visual {
+                min-height: 280px;
+            }
+
+            .hero-screen {
+                width: 88%;
+                height: 165px;
+            }
+
+            .categories,
+            .product-grid,
+            .benefits,
+            .bundle-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #gameCanvas {
+                height: 320px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =======================================================
+         TOPBAR
+    ======================================================== -->
+
+    <div class="topbar">
+
+        ENVIO GRATIS EN COMPRAS MAYORES A Q1,500
+        | CUPON GAMER10: 10% DE DESCUENTO
+
+    </div>
+
+
+    <!-- =======================================================
+         HEADER
+    ======================================================== -->
+
+    <header>
+
+        <div class="nav">
+
+            <a href="#inicio" class="logo">
+
+                <div class="logo-mark">
+                    GZ
+                </div>
+
+                GAMEZONE
+                <span>GT</span>
+
+            </a>
+
+
+            <nav class="nav-links">
+
+                <a href="#productos">
+                    Tienda
+                </a>
+
+                <a href="#categorias">
+                    Categorias
+                </a>
+
+                <a href="#paquetes">
+                    Paquetes
+                </a>
+
+                <a href="#ofertas">
+                    Ofertas
+                </a>
+
+                <a href="#juego">
+                    Mini juego
+                </a>
+
+                <a href="#opiniones">
+                    Opiniones
+                </a>
+
+                <a href="#faq">
+                    FAQ
+                </a>
+
+            </nav>
+
+
+            <div class="nav-actions">
+
+                <button
+                    class="icon-button"
+                    onclick="showFavorites()"
+                    title="Favoritos"
+                >
+                    ❤️
+
+                    <span
+                        class="badge"
+                        id="favoriteCount"
+                    >
+                        0
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="icon-button"
+                    onclick="toggleCart()"
+                    title="Carrito"
+                >
+                    🛒
+
+                    <span
+                        class="badge"
+                        id="cartCount"
+                    >
+                        0
+                    </span>
+
+                </button>
+
+
+                <a
+                    href="#productos"
+                    class="primary-button"
+                >
+                    Comprar
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =======================================================
+         HERO
+    ======================================================== -->
+
+    <section class="hero" id="inicio">
+
+        <div>
+
+            <div class="hero-label">
+                TU UNIVERSO GAMER EN UN SOLO LUGAR
+            </div>
+
+
+            <h1>
+
+                JUEGA.
+                <span>COMPITE.</span>
+                GANA.
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                GameZone GT es una tienda especializada en
+                tecnologia gamer, computadoras, laptops,
+                telefonos, consolas, videojuegos y accesorios.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a
+                    href="#productos"
+                    class="primary-button"
+                >
+                    Explorar productos
+                </a>
+
+
+                <a
+                    href="#juego"
+                    class="secondary-button"
+                >
+                    Participar y ganar
+                </a>
+
+            </div>
+
+
+            <div class="hero-stats">
+
+                <div class="hero-stat">
+
+                    <strong>
+                        +500
+                    </strong>
+
+                    <span>
+                        Productos
+                    </span>
+
+                </div>
+
+
+                <div class="hero-stat">
+
+                    <strong>
+                        4.9/5
+                    </strong>
+
+                    <span>
+                        Valoracion
+                    </span>
+
+                </div>
+
+
+                <div class="hero-stat">
+
+                    <strong>
+                        +5K
+                    </strong>
+
+                    <span>
+                        Clientes
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="floating-card left">
+
+                <strong>
+                    Oferta especial
+                </strong>
+
+                <span>
+                    Hasta 30% de descuento
+                </span>
+
+            </div>
+
+
+            <div class="hero-screen">
+
+                GAMEZONE
+
+            </div>
+
+
+            <div class="floating-card right">
+
+                <strong>
+                    Alto rendimiento
+                </strong>
+
+                <span>
+                    Productos para gamers
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         CATEGORIAS
+    ======================================================== -->
+
+    <section class="section" id="categorias">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <h2 class="section-title">
+                    Compra por categoria
+                </h2>
+
+                <p class="section-subtitle">
+                    Explora diferentes tipos de productos
+                    para construir tu experiencia gamer.
+                </p>
+
+            </div>
+
+
+            <div class="categories">
+
+                <div
+                    class="category-card"
+                    onclick="filterCategory('PC Gamer')"
+                >
+
+                    <div class="category-icon">
+                        PC GAMER
+                    </div>
+
+                    <h3>
+                        Computadoras
+                    </h3>
+
+                    <p>
+                        Alto rendimiento
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="category-card"
+                    onclick="filterCategory('Laptop Gamer')"
+                >
+
+                    <div class="category-icon">
+                        LAPTOP
+                    </div>
+
+                    <h3>
+                        Laptops
+                    </h3>
+
+                    <p>
+                        Potencia portatil
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="category-card"
+                    onclick="filterCategory('Telefonos')"
+                >
+
+                    <div class="category-icon">
+                        PHONE
+                    </div>
+
+                    <h3>
+                        Telefonos
+                    </h3>
+
+                    <p>
+                        Gaming movil
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="category-card"
+                    onclick="filterCategory('Consolas')"
+                >
+
+                    <div class="category-icon">
+                        CONSOLE
+                    </div>
+
+                    <h3>
+                        Consolas
+                    </h3>
+
+                    <p>
+                        Nueva generacion
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="category-card"
+                    onclick="filterCategory('Videojuegos')"
+                >
+
+                    <div class="category-icon">
+                        GAMES
+                    </div>
+
+                    <h3>
+                        Videojuegos
+                    </h3>
+
+                    <p>
+                        Tu biblioteca
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="category-card"
+                    onclick="filterCategory('Accesorios')"
+                >
+
+                    <div class="category-icon">
+                        GEAR
+                    </div>
+
+                    <h3>
+                        Accesorios
+                    </h3>
+
+                    <p>
+                        Completa tu setup
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         BENEFICIOS
+    ======================================================== -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="benefits">
+
+                <div class="benefit">
+
+                    <div class="benefit-icon">
+                        ENVIO RAPIDO
+                    </div>
+
+                    <h3>
+                        Entregas seguras
+                    </h3>
+
+                    <p>
+                        Servicio de entrega para clientes
+                        dentro de Guatemala.
+                    </p>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="benefit-icon">
+                        COMPRA SEGURA
+                    </div>
+
+                    <h3>
+                        Compra confiable
+                    </h3>
+
+                    <p>
+                        Una experiencia de compra
+                        sencilla y organizada.
+                    </p>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="benefit-icon">
+                        GARANTIA
+                    </div>
+
+                    <h3>
+                        Productos seleccionados
+                    </h3>
+
+                    <p>
+                        Catalogo pensado para diferentes
+                        tipos de gamers.
+                    </p>
+
+                </div>
+
+
+                <div class="benefit">
+
+                    <div class="benefit-icon">
+                        BENEFICIOS
+                    </div>
+
+                    <h3>
+                        Promociones
+                    </h3>
+
+                    <p>
+                        Descuentos, paquetes y premios
+                        para nuestros clientes.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         PRODUCTOS
+    ======================================================== -->
+
+    <section class="section" id="productos">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <h2 class="section-title">
+                    Productos destacados
+                </h2>
+
+                <p class="section-subtitle">
+                    Encuentra tecnologia y entretenimiento
+                    para diferentes tipos de necesidades.
+                </p>
+
+            </div>
+
+
+            <div class="shop-tools">
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Buscar producto..."
+                        oninput="renderProducts()"
+                    >
+
+                </div>
+
+
+                <select
+                    id="categoryFilter"
+                    class="filter"
+                    onchange="renderProducts()"
+                >
+
+                    <option value="Todos">
+                        Todas las categorias
+                    </option>
+
+                    <option value="PC Gamer">
+                        PC Gamer
+                    </option>
+
+                    <option value="Laptop Gamer">
+                        Laptop Gamer
+                    </option>
+
+                    <option value="Telefonos">
+                        Telefonos
+                    </option>
+
+                    <option value="Consolas">
+                        Consolas
+                    </option>
+
+                    <option value="Videojuegos">
+                        Videojuegos
+                    </option>
+
+                    <option value="Accesorios">
+                        Accesorios
+                    </option>
+
+                </select>
+
+
+                <select
+                    id="sortFilter"
+                    class="filter"
+                    onchange="renderProducts()"
+                >
+
+                    <option value="default">
+                        Ordenar
+                    </option>
+
+                    <option value="low">
+                        Menor precio
+                    </option>
+
+                    <option value="high">
+                        Mayor precio
+                    </option>
+
+                    <option value="rating">
+                        Mejor valorados
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div
+                class="product-grid"
+                id="productGrid"
+            ></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         PAQUETES
+    ======================================================== -->
+
+    <section
+        class="section"
+        id="paquetes"
+    >
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <h2 class="section-title">
+                    Paquetes Gamer
+                </h2>
+
+                <p class="section-subtitle">
+                    Combina productos similares y consigue
+                    un precio especial.
+                </p>
+
+            </div>
+
+
+            <div class="bundle-grid">
+
+
+                <!-- PAQUETE 1 -->
+
+                <div class="bundle-card">
+
+                    <div class="bundle-image">
+
+                        <img
+                            src="sources/combo.png"
+                            alt="Paquete Setup Gamer"
+                        >
+
+                    </div>
+
+
+                    <div class="bundle-content">
+
+                        <div class="bundle-tag">
+                            PAQUETE MAS VENDIDO
+                        </div>
+
+                        <h3>
+                            Setup Gamer Starter
+                        </h3>
+
+                        <p>
+                            Una combinacion para comenzar
+                            tu setup gamer.
+                        </p>
+
+
+                        <div class="bundle-items">
+
+                            <div>
+                                PC Gamer RTX 4060
+                            </div>
+
+                            <div>
+                                Headset RGB Pro
+                            </div>
+
+                            <div>
+                                Mouse Gamer Ultra
+                            </div>
+
+                        </div>
+
+
+                        <div class="bundle-price">
+
+                            <strong>
+                                Q9,699
+                            </strong>
+
+                            <span>
+                                Q10,097
+                            </span>
+
+                        </div>
+
+
+                        <div class="bundle-saving">
+                            Ahorras Q398
+                        </div>
+
+
+                        <button
+                            class="bundle-button"
+                            onclick="addBundle('starter')"
+                        >
+                            Agregar paquete
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PAQUETE 2 -->
+
+                <div class="bundle-card">
+
+                    <div class="bundle-image">
+
+                        <img
+                            src="sources/combo2.png"
+                            alt="Paquete de Consola"
+                        >
+
+                    </div>
+
+
+                    <div class="bundle-content">
+
+                        <div class="bundle-tag">
+                            COMBO GAMER
+                        </div>
+
+                        <h3>
+                            Console Battle Pack
+                        </h3>
+
+                        <p>
+                            Una combinacion pensada para
+                            disfrutar de tu consola.
+                        </p>
+
+
+                        <div class="bundle-items">
+
+                            <div>
+                                PlayStation 5
+                            </div>
+
+                            <div>
+                                Control Pro Gamer
+                            </div>
+
+                            <div>
+                                Spider-Man 2
+                            </div>
+
+                        </div>
+
+
+                        <div class="bundle-price">
+
+                            <strong>
+                                Q6,999
+                            </strong>
+
+                            <span>
+                                Q7,547
+                            </span>
+
+                        </div>
+
+
+                        <div class="bundle-saving">
+                            Ahorras Q548
+                        </div>
+
+
+                        <button
+                            class="bundle-button"
+                            onclick="addBundle('console')"
+                        >
+                            Agregar paquete
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PAQUETE 3 -->
+
+                <div class="bundle-card">
+
+                    <div class="bundle-image">
+
+                        <img
+                            src="sources/combo3.png"
+                            alt="Paquete Mobile Gamer"
+                        >
+
+                    </div>
+
+
+                    <div class="bundle-content">
+
+                        <div class="bundle-tag">
+                            MOBILE GAMER
+                        </div>
+
+                        <h3>
+                            Mobile Gamer Pack
+                        </h3>
+
+                        <p>
+                            Tecnologia movil y accesorios
+                            para jugar donde quieras.
+                        </p>
+
+
+                        <div class="bundle-items">
+
+                            <div>
+                                Samsung Galaxy S26
+                            </div>
+
+                            <div>
+                                Headset RGB Pro
+                            </div>
+
+                            <div>
+                                Control Pro Gamer
+                            </div>
+
+                        </div>
+
+
+                        <div class="bundle-price">
+
+                            <strong>
+                                Q6,499
+                            </strong>
+
+                            <span>
+                                Q6,897
+                            </span>
+
+                        </div>
+
+
+                        <div class="bundle-saving">
+                            Ahorras Q398
+                        </div>
+
+
+                        <button
+                            class="bundle-button"
+                            onclick="addBundle('mobile')"
+                        >
+                            Agregar paquete
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         OFERTAS
+    ======================================================== -->
+
+    <section
+        class="section"
+        id="ofertas"
+    >
+
+        <div class="container">
+
+            <div class="promotion-box">
+
+                <div>
+
+                    <div class="hero-label">
+                        PROMOCION LIMITADA
+                    </div>
+
+
+                    <h2>
+                        WEEKEND GAMER
+                    </h2>
+
+
+                    <p>
+                        Aprovecha una promocion especial
+                        en productos seleccionados.
+                    </p>
+
+
+                    <div class="countdown">
+
+                        <div class="time-box">
+
+                            <strong id="days">
+                                02
+                            </strong>
+
+                            <span>
+                                DIAS
+                            </span>
+
+                        </div>
+
+
+                        <div class="time-box">
+
+                            <strong id="hours">
+                                12
+                            </strong>
+
+                            <span>
+                                HORAS
+                            </span>
+
+                        </div>
+
+
+                        <div class="time-box">
+
+                            <strong id="minutes">
+                                34
+                            </strong>
+
+                            <span>
+                                MIN
+                            </span>
+
+                        </div>
+
+
+                        <div class="time-box">
+
+                            <strong id="seconds">
+                                56
+                            </strong>
+
+                            <span>
+                                SEG
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="#productos"
+                    class="primary-button"
+                >
+                    Ver ofertas
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         MINI JUEGO
+    ======================================================== -->
+
+    <section
+        class="section"
+        id="juego"
+    >
+
+        <div class="container">
+
+            <div class="game-wrapper">
+
+
+                <div class="game-info">
+
+                    <div class="game-label">
+                        GAMEZONE CHALLENGE
+                    </div>
+
+
+                    <h2>
+                        Atrapa los Rayos
+                    </h2>
+
+
+                    <p>
+                        Demuestra tu velocidad. Durante 20 segundos
+                        apareceran objetivos dentro del juego.
+                        Haz clic sobre ellos para sumar puntos.
+                    </p>
+
+
+                    <div class="game-rules">
+
+                        <div class="game-rule">
+                            15 puntos: cupon GZ10
+                        </div>
+
+                        <div class="game-rule">
+                            25 puntos: cupon GZ15
+                        </div>
+
+                        <div class="game-rule">
+                            35 puntos: cupon GZ20
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="primary-button"
+                        onclick="startGame()"
+                    >
+                        Comenzar juego
+                    </button>
+
+
+                    <div
+                        class="coupon-result"
+                        id="couponResult"
+                    ></div>
+
+                </div>
+
+
+                <div class="game-box">
+
+                    <div class="game-top">
+
+                        <div class="game-stat">
+
+                            <span>
+                                Puntos
+                            </span>
+
+                            <strong
+                                id="score"
+                            >
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="game-stat">
+
+                            <span>
+                                Tiempo
+                            </span>
+
+                            <strong
+                                id="gameTime"
+                            >
+                                20
+                            </strong>
+
+                            s
+
+                        </div>
+
+                    </div>
+
+
+                    <canvas
+                        id="gameCanvas"
+                        width="800"
+                        height="410"
+                    ></canvas>
+
+
+                    <div
+                        class="game-message"
+                        id="gameMessage"
+                    >
+                        Pulsa comenzar para jugar.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         OPINIONES
+    ======================================================== -->
+
+    <section
+        class="section"
+        id="opiniones"
+    >
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <h2 class="section-title">
+                    Opiniones de clientes
+                </h2>
+
+                <p class="section-subtitle">
+                    La confianza de otros clientes forma
+                    parte de nuestra estrategia de marketing.
+                </p>
+
+            </div>
+
+
+            <div class="reviews">
+
+
+                <div class="review">
+
+                    <div class="review-stars">
+                        5.0 / 5
+                    </div>
+
+                    <p class="review-text">
+
+                        La experiencia de compra fue excelente.
+                        Mi laptop gamer llego en perfecto estado.
+
+                    </p>
+
+
+                    <div class="reviewer">
+
+                        <div class="avatar">
+                            CM
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Carlos Mendez
+                            </strong>
+
+                            <span>
+                                Cliente verificado
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="review">
+
+                    <div class="review-stars">
+                        5.0 / 5
+                    </div>
+
+                    <p class="review-text">
+
+                        Me gusto mucho la cantidad de productos
+                        y las promociones del sitio.
+
+                    </p>
+
+
+                    <div class="reviewer">
+
+                        <div class="avatar">
+                            AR
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Andrea Ruiz
+                            </strong>
+
+                            <span>
+                                Cliente verificado
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="review">
+
+                    <div class="review-stars">
+                        5.0 / 5
+                    </div>
+
+                    <p class="review-text">
+
+                        Encontre consola, videojuegos y accesorios
+                        en un solo lugar.
+
+                    </p>
+
+
+                    <div class="reviewer">
+
+                        <div class="avatar">
+                            JR
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Jose Ramirez
+                            </strong>
+
+                            <span>
+                                Cliente verificado
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         FAQ
+    ======================================================== -->
+
+    <section
+        class="section"
+        id="faq"
+    >
+
+        <div class="container">
+
+            <div
+                class="section-heading"
+                style="text-align:center;"
+            >
+
+                <h2 class="section-title">
+                    Preguntas frecuentes
+                </h2>
+
+                <p
+                    class="section-subtitle"
+                    style="margin:auto;"
+                >
+                    Informacion rapida para nuestros clientes.
+                </p>
+
+            </div>
+
+
+            <div class="faq">
+
+
+                <div class="faq-item">
+
+                    <button
+                        class="faq-question"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        Hacen envios en Guatemala?
+
+                        <span>
+                            +
+                        </span>
+
+                    </button>
+
+
+                    <div class="faq-answer">
+
+                        Si. GameZone GT esta pensado como una
+                        tienda con cobertura dentro de Guatemala.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button
+                        class="faq-question"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        Que metodos de pago aceptan?
+
+                        <span>
+                            +
+                        </span>
+
+                    </button>
+
+
+                    <div class="faq-answer">
+
+                        Para el proyecto pueden mencionar
+                        tarjetas, transferencias y pagos digitales.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button
+                        class="faq-question"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        Como funciona el mini juego?
+
+                        <span>
+                            +
+                        </span>
+
+                    </button>
+
+
+                    <div class="faq-answer">
+
+                        Tienes 20 segundos para hacer clic en los
+                        objetivos que aparecen en la pantalla.
+                        Dependiendo del puntaje puedes conseguir
+                        un cupon de descuento.
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-item">
+
+                    <button
+                        class="faq-question"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        Los productos y precios son reales?
+
+                        <span>
+                            +
+                        </span>
+
+                    </button>
+
+
+                    <div class="faq-answer">
+
+                        Esta es una tienda ficticia creada como
+                        proyecto escolar. Los productos, precios
+                        y promociones son demostrativos.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         NEWSLETTER
+    ======================================================== -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="newsletter">
+
+                <h2>
+                    Club Gamer
+                </h2>
+
+                <p>
+                    Recibe promociones, lanzamientos y novedades.
+                </p>
+
+
+                <div class="newsletter-form">
+
+                    <input
+                        type="email"
+                        id="emailInput"
+                        placeholder="Ingresa tu correo"
+                    >
+
+
+                    <button
+                        class="primary-button"
+                        onclick="subscribe()"
+                    >
+                        Suscribirme
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =======================================================
+         FOOTER
+    ======================================================== -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+
+                <div class="footer-column">
+
+                    <a
+                        href="#inicio"
+                        class="logo"
+                    >
+
+                        <div class="logo-mark">
+                            GZ
+                        </div>
+
+                        GAMEZONE
+                        <span>GT</span>
+
+                    </a>
+
+
+                    <p>
+                        Tu universo gamer en un solo lugar.
+                        Tecnologia, entretenimiento y experiencias
+                        para la comunidad gamer.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>
+                        Tienda
+                    </h3>
+
+                    <a href="#productos">
+                        Productos
+                    </a>
+
+                    <a href="#paquetes">
+                        Paquetes
+                    </a>
+
+                    <a href="#ofertas">
+                        Ofertas
+                    </a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>
+                        Ayuda
+                    </h3>
+
+                    <a href="#faq">
+                        Preguntas frecuentes
+                    </a>
+
+                    <a href="#opiniones">
+                        Opiniones
+                    </a>
+
+                    <a href="#">
+                        Soporte
+                    </a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h3>
+                        Redes
+                    </h3>
+
+                    <a href="#">
+                        Instagram
+                    </a>
+
+                    <a href="#">
+                        TikTok
+                    </a>
+
+                    <a href="#">
+                        Facebook
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                2026 GameZone GT
+                | Proyecto escolar de marketing digital
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =======================================================
+         CARRITO
+    ======================================================== -->
+
+    <div
+        class="cart-panel"
+        id="cartPanel"
+    >
+
+
+        <div class="cart-header">
+
+            <h2>
+                Carrito
+            </h2>
+
+
+            <button
+                class="cart-close"
+                onclick="toggleCart()"
+            >
+                Cerrar
+            </button>
+
+        </div>
+
+
+        <div
+            class="cart-list"
+            id="cartList"
+        ></div>
+
+
+        <div class="cart-summary">
+
+
+            <div class="summary-row">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <span id="subtotal">
+                    Q0
+                </span>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Envio
+                </span>
+
+                <span id="shipping">
+                    Q0
+                </span>
+
+            </div>
+
+
+            <div class="coupon-row">
+
+                <input
+                    type="text"
+                    id="couponInput"
+                    placeholder="Ingresa tu cupon"
+                >
+
+
+                <button
+                    onclick="applyCoupon()"
+                >
+                    Aplicar
+                </button>
+
+            </div>
+
+
+            <div
+                class="summary-row"
+                id="discountRow"
+                style="
+                    display:none;
+                    margin-top:10px;
+                "
+            >
+
+                <span>
+                    Descuento
+                </span>
+
+                <span id="discount">
+                    -Q0
+                </span>
+
+            </div>
+
+
+            <div class="summary-total">
+
+                <span>
+                    Total
+                </span>
+
+                <span id="cartTotal">
+                    Q0
+                </span>
+
+            </div>
+
+
+            <button
+                class="primary-button"
+                style="
+                    width:100%;
+                    margin-top:18px;
+                "
+                onclick="checkout()"
+            >
+                Comprar ahora
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =======================================================
+         MODAL
+    ======================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="productModal"
+    >
+
+        <div class="modal">
+
+            <button
+                class="modal-close"
+                onclick="closeModal()"
+            >
+                X
+            </button>
+
+
+            <div
+                id="modalContent"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =======================================================
+         TOAST
+    ======================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+    >
+
+        <strong
+            id="toastTitle"
+        >
+            Listo
+        </strong>
+
+
+        <span
+            id="toastMessage"
+        >
+            Accion realizada.
+        </span>
+
+    </div>
+
+
+    <script>
+
+        /* =========================================================
+           PRODUCTOS
+        ========================================================= */
+
+        const products = [
+
+            {
+                id: 1,
+                name: "PC Gamer RTX 4070",
+                category: "PC Gamer",
+                price: 12499,
+                oldPrice: 14999,
+                rating: 5,
+                reviews: 128,
+                image: "sources/Tikal.jpg",
+                badge: "OFERTA",
+                description:
+                    "Ryzen 7, RTX 4070, 32GB RAM, SSD 1TB y gabinete gamer."
+            },
+
+            {
+                id: 2,
+                name: "PC Gamer RTX 4060",
+                category: "PC Gamer",
+                price: 8999,
+                oldPrice: 10499,
+                rating: 4.8,
+                reviews: 95,
+                image: "sources/PC.png",
+                badge: "DESCUENTO",
+                description:
+                    "Ryzen 5, RTX 4060, 16GB RAM y SSD 1TB."
+            },
+
+            {
+                id: 3,
+                name: "ASUS ROG Gaming",
+                category: "Laptop Gamer",
+                price: 9299,
+                oldPrice: 10999,
+                rating: 4.9,
+                reviews: 86,
+                image: "sources/ROG.avif",
+                badge: "DESTACADO",
+                description:
+                    "RTX 4060, 16GB RAM, SSD 1TB y pantalla de alta frecuencia."
+            },
+
+            {
+                id: 4,
+                name: "Lenovo Legion 5",
+                category: "Laptop Gamer",
+                price: 8499,
+                oldPrice: 9499,
+                rating: 4.8,
+                reviews: 73,
+                image: "sources/LEGION.webp",
+                badge: "OFERTA",
+                description:
+                    "Laptop gamer de alto rendimiento con pantalla de 165Hz."
+            },
+
+            {
+                id: 5,
+                name: "Samsung Galaxy S26 Ultra",
+                category: "Telefonos",
+                price: 5499,
+                oldPrice: 5999,
+                rating: 4.8,
+                reviews: 63,
+                image: "sources/s26.webp",
+                badge: "NUEVO",
+                description:
+                    "256GB, pantalla 120Hz y procesador de alto rendimiento."
+            },
+
+            {
+                id: 6,
+                name: "iPhone 17 Pro Max",
+                category: "Telefonos",
+                price: 8999,
+                oldPrice: 9499,
+                rating: 4.9,
+                reviews: 91,
+                image: "sources/iphone.webp",
+                badge: "TOP",
+                description:
+                    "Pantalla premium y gran rendimiento para juegos."
+            },
+
+            {
+                id: 7,
+                name: "PlayStation 5",
+                category: "Consolas",
+                price: 5999,
+                oldPrice: 6999,
+                rating: 4.9,
+                reviews: 210,
+                image: "sources/playstation.jpg",
+                badge: "OFERTA",
+                description:
+                    "Consola de nueva generacion con almacenamiento SSD."
+            },
+
+            {
+                id: 8,
+                name: "Xbox Series X",
+                category: "Consolas",
+                price: 6099,
+                oldPrice: 6499,
+                rating: 4.9,
+                reviews: 180,
+                image: "sources/xbox.avif",
+                badge: "TOP",
+                description:
+                    "4K, 120 FPS y almacenamiento SSD de 1TB."
+            },
+
+            {
+                id: 9,
+                name: "Nintendo Switch OLED",
+                category: "Consolas",
+                price: 3499,
+                oldPrice: 3899,
+                rating: 4.7,
+                reviews: 143,
+                image: "sources/nintendo.webp",
+                badge: "DESTACADO",
+                description:
+                    "Pantalla OLED de 7 pulgadas y almacenamiento de 64GB."
+            },
+
+            {
+                id: 10,
+                name: "EA Sports FC",
+                category: "Videojuegos",
+                price: 699,
+                oldPrice: 799,
+                rating: 4.7,
+                reviews: 115,
+                image: "sources/fc26.jpg",
+                badge: "NUEVO",
+                description:
+                    "Videojuego de futbol con diferentes modos de juego."
+            },
+
+            {
+                id: 11,
+                name: "Minecraft",
+                category: "Videojuegos",
+                price: 299,
+                oldPrice: 349,
+                rating: 4.9,
+                reviews: 500,
+                image: "sources/minecraft.jpg",
+                badge: "TOP",
+                description:
+                    "Construccion, exploracion y supervivencia."
+            },
+
+            {
+                id: 12,
+                name: "Spider-Man 2",
+                category: "Videojuegos",
+                price: 749,
+                oldPrice: 849,
+                rating: 4.9,
+                reviews: 168,
+                image: "sources/Spiderman2.avif",
+                badge: "DESTACADO",
+                description:
+                    "Aventura de accion para una experiencia inmersiva."
+            },
+
+            {
+                id: 13,
+                name: "Headset RGB Pro",
+                category: "Accesorios",
+                price: 599,
+                oldPrice: 749,
+                rating: 4.8,
+                reviews: 76,
+                image: "sources/audifonos.jpg",
+                badge: "OFERTA",
+                description:
+                    "Audio envolvente, microfono y luces RGB."
+            },
+
+            {
+                id: 14,
+                name: "Mouse Gamer Ultra",
+                category: "Accesorios",
+                price: 399,
+                oldPrice: 499,
+                rating: 4.8,
+                reviews: 101,
+                image: "sources/Razer.webp",
+                badge: "DESTACADO",
+                description:
+                    "Mouse gamer ligero con sensor de alta precision."
+            },
+
+            {
+                id: 15,
+                name: "Teclado Mecanico RGB",
+                category: "Accesorios",
+                price: 699,
+                oldPrice: 899,
+                rating: 4.9,
+                reviews: 87,
+                image: "sources/teclado.jpg",
+                badge: "NUEVO",
+                description:
+                    "Teclado mecanico RGB ideal para gaming."
+            },
+
+            {
+                id: 16,
+                name: "Control Pro Gamer",
+                category: "Accesorios",
+                price: 799,
+                oldPrice: 899,
+                rating: 4.7,
+                reviews: 70,
+                image: "sources/control.webp",
+                badge: "OFERTA",
+                description:
+                    "Control inalambrico con botones programables."
+            }
+
+        ];
+
+
+        /* =========================================================
+           CARRITO Y FAVORITOS
+        ========================================================= */
+
+        let cart = [];
+
+        let favorites = [];
+
+        let appliedCoupon = null;
+
+
+        const couponCodes = {
+
+            GAMER10: 10,
+
+            GZ10: 10,
+
+            GZ15: 15,
+
+            GZ20: 20
+
+        };
+
+
+        /* =========================================================
+           MONEDA
+        ========================================================= */
+
+        function money(value) {
+
+            return "Q" +
+                Number(value)
+                    .toLocaleString("en-US");
+
+        }
+
+
+        /* =========================================================
+           RENDER PRODUCTOS
+        ========================================================= */
+
+        function renderProducts() {
+
+            const grid =
+                document.getElementById(
+                    "productGrid"
+                );
+
+
+            const search =
+                document.getElementById(
+                    "searchInput"
+                )
+                .value
+                .toLowerCase();
+
+
+            const category =
+                document.getElementById(
+                    "categoryFilter"
+                ).value;
+
+
+            const sort =
+                document.getElementById(
+                    "sortFilter"
+                ).value;
+
+
+            let result =
+                products.filter(
+                    product => {
+
+                        const matchesSearch =
+                            product.name
+                                .toLowerCase()
+                                .includes(search);
+
+
+                        const matchesCategory =
+                            category === "Todos" ||
+                            product.category === category;
+
+
+                        return (
+                            matchesSearch &&
+                            matchesCategory
+                        );
+
+                    }
+                );
+
+
+            if (sort === "low") {
+
+                result.sort(
+                    (a,b) =>
+                        a.price - b.price
+                );
+
+            }
+
+
+            if (sort === "high") {
+
+                result.sort(
+                    (a,b) =>
+                        b.price - a.price
+                );
+
+            }
+
+
+            if (sort === "rating") {
+
+                result.sort(
+                    (a,b) =>
+                        b.rating - a.rating
+                );
+
+            }
+
+
+            grid.innerHTML = "";
+
+
+            result.forEach(product => {
+
+                const activeFavorite =
+                    favorites.includes(
+                        product.id
+                    )
+                    ? "active"
+                    : "";
+
+
+                const fullStars =
+                    Math.floor(
+                        product.rating
+                    );
+
+
+                const stars =
+                    "5/5"
+                    .replace(
+                        "5",
+                        fullStars
+                    );
+
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "product-card";
+
+
+                card.innerHTML = `
+
+                    <div class="product-image">
+
+                        <div class="product-label">
+                            ${product.badge}
+                        </div>
+
+
+                        <button
+                            class="
+                                favorite-button
+                                ${activeFavorite}
+                            "
+                            onclick="
+                                toggleFavorite(
+                                    ${product.id}
+                                )
+                            "
+                        >
+                            ❤️
+                        </button>
+
+
+                        <img
+                            src="${product.image}"
+                            alt="${product.name}"
+                        >
+
+                    </div>
+
+
+                    <div class="product-content">
+
+                        <div class="product-category">
+                            ${product.category}
+                        </div>
+
+
+                        <h3 class="product-title">
+                            ${product.name}
+                        </h3>
+
+
+                        <p class="product-description">
+                            ${product.description}
+                        </p>
+
+
+                        <div class="product-rating">
+
+                            ${stars}
+
+                            <span>
+                                (${product.reviews})
+                            </span>
+
+                        </div>
+
+
+                        <div class="product-price">
+
+                            <div class="price">
+                                ${money(product.price)}
+                            </div>
+
+                            <div class="old-price">
+                                ${money(product.oldPrice)}
+                            </div>
+
+                        </div>
+
+
+                        <div class="product-actions">
+
+                            <button
+                                class="add-to-cart"
+                                onclick="
+                                    addToCart(
+                                        ${product.id}
+                                    )
+                                "
+                            >
+                                Agregar al carrito
+                            </button>
+
+
+                            <button
+                                class="quick-view"
+                                onclick="
+                                    quickView(
+                                        ${product.id}
+                                    )
+                                "
+                            >
+                                Ver
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+
+                grid.appendChild(card);
+
+            });
+
+
+            if (result.length === 0) {
+
+                grid.innerHTML = `
+
+                    <div
+                        style="
+                            grid-column:1/-1;
+                            text-align:center;
+                            padding:60px;
+                            color:#9ba4b8;
+                        "
+                    >
+
+                        No se encontraron productos.
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+
+        /* =========================================================
+           FILTER CATEGORY
+        ========================================================= */
+
+        function filterCategory(category) {
+
+            document.getElementById(
+                "categoryFilter"
+            ).value = category;
+
+
+            document.getElementById(
+                "productos"
+            ).scrollIntoView();
+
+
+            renderProducts();
+
+        }
+
+
+        /* =========================================================
+           FAVORITOS
+        ========================================================= */
+
+        function toggleFavorite(id) {
+
+            if (
+                favorites.includes(id)
+            ) {
+
+                favorites =
+                    favorites.filter(
+                        item => item !== id
+                    );
+
+
+                showToast(
+                    "Favoritos",
+                    "Producto eliminado."
+                );
+
+            }
+
+            else {
+
+                favorites.push(id);
+
+
+                showToast(
+                    "Favoritos",
+                    "Producto guardado."
+                );
+
+            }
+
+
+            document.getElementById(
+                "favoriteCount"
+            ).innerText =
+                favorites.length;
+
+
+            renderProducts();
+
+        }
+
+
+        function showFavorites() {
+
+            if (
+                favorites.length === 0
+            ) {
+
+                showToast(
+                    "Favoritos",
+                    "No tienes productos guardados."
+                );
+
+                return;
+
+            }
+
+
+            const names =
+                favorites
+                    .map(
+                        id =>
+                            products.find(
+                                p =>
+                                    p.id === id
+                            ).name
+                    )
+                    .join(", ");
+
+
+            showToast(
+                "Tus favoritos",
+                names
+            );
+
+        }
+
+
+        /* =========================================================
+           ADD TO CART
+        ========================================================= */
+
+        function addToCart(id) {
+
+            const product =
+                products.find(
+                    p => p.id === id
+                );
+
+
+            const existing =
+                cart.find(
+                    item =>
+                        item.id === id
+                );
+
+
+            if (existing) {
+
+                existing.quantity++;
+
+            }
+
+            else {
+
+                cart.push({
+
+                    id: id,
+
+                    quantity: 1
+
+                });
+
+            }
+
+
+            renderCart();
+
+
+            showToast(
+                "Producto agregado",
+                product.name +
+                " fue agregado al carrito."
+            );
+
+        }
+
+
+        /* =========================================================
+           CAMBIAR CANTIDAD
+        ========================================================= */
+
+        function changeQuantity(
+            id,
+            amount
+        ) {
+
+            const item =
+                cart.find(
+                    product =>
+                        product.id === id
+                );
+
+
+            if (!item) {
+
+                return;
+
+            }
+
+
+            item.quantity += amount;
+
+
+            if (
+                item.quantity <= 0
+            ) {
+
+                cart =
+                    cart.filter(
+                        product =>
+                            product.id !== id
+                    );
+
+            }
+
+
+            renderCart();
+
+        }
+
+
+        /* =========================================================
+           REMOVE FROM CART
+        ========================================================= */
+
+        function removeFromCart(id) {
+
+            cart =
+                cart.filter(
+                    item =>
+                        item.id !== id
+                );
+
+
+            renderCart();
+
+        }
+
+
+        /* =========================================================
+           RENDER CART
+        ========================================================= */
+
+        function renderCart() {
+
+            const list =
+                document.getElementById(
+                    "cartList"
+                );
+
+
+            const count =
+                cart.reduce(
+                    (
+                        total,
+                        item
+                    ) =>
+                        total +
+                        item.quantity,
+                    0
+                );
+
+
+            document.getElementById(
+                "cartCount"
+            ).innerText = count;
+
+
+            if (cart.length === 0) {
+
+                list.innerHTML = `
+
+                    <div class="empty-cart">
+
+                        <h3>
+                            Tu carrito esta vacio
+                        </h3>
+
+                        <p style="margin-top:10px;">
+                            Agrega productos para comenzar.
+                        </p>
+
+                    </div>
+
+                `;
+
+            }
+
+            else {
+
+                list.innerHTML = "";
+
+
+                cart.forEach(item => {
+
+                    const product =
+                        products.find(
+                            p =>
+                                p.id === item.id
+                        );
+
+
+                    const row =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    row.className =
+                        "cart-item";
+
+
+                    row.innerHTML = `
+
+                        <div class="cart-thumbnail">
+
+                            <img
+                                src="${product.image}"
+                                alt="${product.name}"
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="cart-name">
+                                ${product.name}
+                            </div>
+
+
+                            <div class="cart-price">
+                                ${money(product.price)}
+                            </div>
+
+
+                            <div class="quantity-row">
+
+                                <button
+                                    onclick="
+                                        changeQuantity(
+                                            ${product.id},
+                                            -1
+                                        )
+                                    "
+                                >
+                                    -
+                                </button>
+
+
+                                <span>
+                                    ${item.quantity}
+                                </span>
+
+
+                                <button
+                                    onclick="
+                                        changeQuantity(
+                                            ${product.id},
+                                            1
+                                        )
+                                    "
+                                >
+                                    +
+                                </button>
+
+
+                                <button
+                                    class="remove-button"
+                                    onclick="
+                                        removeFromCart(
+                                            ${product.id}
+                                        )
+                                    "
+                                >
+                                    Eliminar
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+
+                    list.appendChild(row);
+
+                });
+
+            }
+
+
+            calculateTotals();
+
+        }
+
+
+        /* =========================================================
+           TOTALS
+        ========================================================= */
+
+        function calculateTotals() {
+
+            let subtotal = 0;
+
+
+            cart.forEach(item => {
+
+                const product =
+                    products.find(
+                        p =>
+                            p.id === item.id
+                    );
+
+
+                subtotal +=
+                    product.price *
+                    item.quantity;
+
+            });
+
+
+            const shipping =
+                subtotal === 0
+                    ? 0
+                    : subtotal >= 1500
+                        ? 0
+                        : 75;
+
+
+            let discount = 0;
+
+
+            if (appliedCoupon) {
+
+                discount =
+                    subtotal *
+                    (
+                        appliedCoupon.percent /
+                        100
+                    );
+
+            }
+
+
+            const total =
+                subtotal +
+                shipping -
+                discount;
+
+
+            document.getElementById(
+                "subtotal"
+            ).innerText =
+                money(subtotal);
+
+
+            document.getElementById(
+                "shipping"
+            ).innerText =
+                shipping === 0
+                    ? "GRATIS"
+                    : money(shipping);
+
+
+            document.getElementById(
+                "cartTotal"
+            ).innerText =
+                money(total);
+
+
+            const row =
+                document.getElementById(
+                    "discountRow"
+                );
+
+
+            if (discount > 0) {
+
+                row.style.display = "flex";
+
+
+                document.getElementById(
+                    "discount"
+                ).innerText =
+                    "-" +
+                    money(discount);
+
+            }
+
+            else {
+
+                row.style.display = "none";
+
+            }
+
+        }
+
+
+        /* =========================================================
+           COUPON
+        ========================================================= */
+
+        function applyCoupon() {
+
+            const value =
+                document.getElementById(
+                    "couponInput"
+                )
+                .value
+                .trim()
+                .toUpperCase();
+
+
+            if (
+                !couponCodes[value]
+            ) {
+
+                showToast(
+                    "Cupon no valido",
+                    "Prueba GAMER10, GZ10, GZ15 o GZ20."
+                );
+
+                return;
+
+            }
+
+
+            appliedCoupon = {
+
+                code: value,
+
+                percent:
+                    couponCodes[value]
+
+            };
+
+
+            calculateTotals();
+
+
+            showToast(
+                "Cupon aplicado",
+                "Descuento del " +
+                appliedCoupon.percent +
+                "% aplicado."
+            );
+
+        }
+
+
+        /* =========================================================
+           TOGGLE CART
+        ========================================================= */
+
+        function toggleCart() {
+
+            document.getElementById(
+                "cartPanel"
+            )
+            .classList
+            .toggle("show");
+
+        }
+
+
+        /* =========================================================
+           CHECKOUT
+        ========================================================= */
+
+        function checkout() {
+
+            if (
+                cart.length === 0
+            ) {
+
+                showToast(
+                    "Carrito vacio",
+                    "Agrega productos antes de comprar."
+                );
+
+                return;
+
+            }
+
+
+            showToast(
+                "Compra realizada",
+                "Pedido de demostracion generado."
+            );
+
+
+            cart = [];
+
+
+            appliedCoupon = null;
+
+
+            document.getElementById(
+                "couponInput"
+            ).value = "";
+
+
+            renderCart();
+
+        }
+
+
+        /* =========================================================
+           BUNDLE CONFIGURATION
+        ========================================================= */
+
+        const bundles = {
+
+            starter: {
+
+                name:
+                    "Setup Gamer Starter",
+
+                items: [
+
+                    {
+                        id: 2,
+                        quantity: 1
+                    },
+
+                    {
+                        id: 13,
+                        quantity: 1
+                    },
+
+                    {
+                        id: 14,
+                        quantity: 1
+                    }
+
+                ]
+
+            },
+
+
+            console: {
+
+                name:
+                    "Console Battle Pack",
+
+                items: [
+
+                    {
+                        id: 7,
+                        quantity: 1
+                    },
+
+                    {
+                        id: 16,
+                        quantity: 1
+                    },
+
+                    {
+                        id: 12,
+                        quantity: 1
+                    }
+
+                ]
+
+            },
+
+
+            mobile: {
+
+                name:
+                    "Mobile Gamer Pack",
+
+                items: [
+
+                    {
+                        id: 5,
+                        quantity: 1
+                    },
+
+                    {
+                        id: 13,
+                        quantity: 1
+                    },
+
+                    {
+                        id: 16,
+                        quantity: 1
+                    }
+
+                ]
+
+            }
+
+        };
+
+
+        /* =========================================================
+           ADD BUNDLE
+        ========================================================= */
+
+        function addBundle(type) {
+
+            const bundle =
+                bundles[type];
+
+
+            bundle.items.forEach(
+                bundleItem => {
+
+                    const existing =
+                        cart.find(
+                            item =>
+                                item.id ===
+                                bundleItem.id
+                        );
+
+
+                    if (existing) {
+
+                        existing.quantity +=
+                            bundleItem.quantity;
+
+                    }
+
+                    else {
+
+                        cart.push({
+
+                            id:
+                                bundleItem.id,
+
+                            quantity:
+                                bundleItem.quantity
+
+                        });
+
+                    }
+
+                }
+            );
+
+
+            renderCart();
+
+
+            showToast(
+                "Paquete agregado",
+                bundle.name +
+                " fue agregado al carrito."
+            );
+
+        }
+
+
+        /* =========================================================
+           QUICK VIEW
+        ========================================================= */
+
+        function quickView(id) {
+
+            const product =
+                products.find(
+                    p => p.id === id
+                );
+
+
+            document.getElementById(
+                "modalContent"
+            ).innerHTML = `
+
+                <div class="modal-grid">
+
+                    <div class="modal-image">
+
+                        <img
+                            src="${product.image}"
+                            alt="${product.name}"
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="product-category">
+                            ${product.category}
+                        </div>
+
+
+                        <h2
+                            style="
+                                font-size:32px;
+                                margin-top:10px;
+                            "
+                        >
+                            ${product.name}
+                        </h2>
+
+
+                        <div
+                            class="product-rating"
+                        >
+                            Valoracion:
+                            ${product.rating}/5
+                        </div>
+
+
+                        <p
+                            class="modal-description"
+                        >
+                            ${product.description}
+                        </p>
+
+
+                        <div
+                            style="
+                                display:flex;
+                                gap:10px;
+                                align-items:center;
+                                margin-bottom:18px;
+                            "
+                        >
+
+                            <strong
+                                style="font-size:30px;"
+                            >
+                                ${money(product.price)}
+                            </strong>
+
+
+                            <span
+                                class="old-price"
+                            >
+                                ${money(product.oldPrice)}
+                            </span>
+
+                        </div>
+
+
+                        <button
+                            class="primary-button"
+                            onclick="
+                                addToCart(${product.id});
+                                closeModal();
+                            "
+                        >
+                            Agregar al carrito
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            document.getElementById(
+                "productModal"
+            )
+            .classList
+            .add("show");
+
+        }
+
+
+        /* =========================================================
+           CLOSE MODAL
+        ========================================================= */
+
+        function closeModal() {
+
+            document.getElementById(
+                "productModal"
+            )
+            .classList
+            .remove("show");
+
+        }
+
+
+        /* =========================================================
+           FAQ
+        ========================================================= */
+
+        function toggleFAQ(button) {
+
+            const item =
+                button.parentElement;
+
+
+            item.classList.toggle(
+                "open"
+            );
+
+
+            const symbol =
+                button.querySelector(
+                    "span"
+                );
+
+
+            symbol.innerText =
+                item.classList.contains(
+                    "open"
+                )
+                    ? "-"
+                    : "+";
+
+        }
+
+
+        /* =========================================================
+           NEWSLETTER
+        ========================================================= */
+
+        function subscribe() {
+
+            const email =
+                document.getElementById(
+                    "emailInput"
+                ).value.trim();
+
+
+            if (
+                !email ||
+                !email.includes("@")
+            ) {
+
+                showToast(
+                    "Correo no valido",
+                    "Escribe un correo valido."
+                );
+
+                return;
+
+            }
+
+
+            document.getElementById(
+                "emailInput"
+            ).value = "";
+
+
+            showToast(
+                "Bienvenido al Club Gamer",
+                "Tu registro fue realizado."
+            );
+
+        }
+
+
+        /* =========================================================
+           TOAST
+        ========================================================= */
+
+        let toastTimer;
+
+
+        function showToast(
+            title,
+            message
+        ) {
+
+            const toast =
+                document.getElementById(
+                    "toast"
+                );
+
+
+            document.getElementById(
+                "toastTitle"
+            ).innerText =
+                title;
+
+
+            document.getElementById(
+                "toastMessage"
+            ).innerText =
+                message;
+
+
+            toast.classList.add(
+                "show"
+            );
+
+
+            clearTimeout(
+                toastTimer
+            );
+
+
+            toastTimer =
+                setTimeout(
+                    () => {
+
+                        toast.classList.remove(
+                            "show"
+                        );
+
+                    },
+                    3500
+                );
+
+        }
+
+
+        /* =========================================================
+           COUNTDOWN
+        ========================================================= */
+
+        let offerSeconds =
+            (
+                2 * 24 * 60 * 60
+            ) +
+            (
+                12 * 60 * 60
+            ) +
+            (
+                34 * 60
+            ) +
+            56;
+
+
+        function updateCountdown() {
+
+            if (
+                offerSeconds <= 0
+            ) {
+
+                offerSeconds =
+                    2 * 24 * 60 * 60;
+
+            }
+
+
+            const days =
+                Math.floor(
+                    offerSeconds /
+                    (
+                        24 * 60 * 60
+                    )
+                );
+
+
+            const hours =
+                Math.floor(
+                    (
+                        offerSeconds %
+                        (
+                            24 * 60 * 60
+                        )
+                    ) /
+                    (
+                        60 * 60
+                    )
+                );
+
+
+            const minutes =
+                Math.floor(
+                    (
+                        offerSeconds %
+                        (
+                            60 * 60
+                        )
+                    ) /
+                    60
+                );
+
+
+            const seconds =
+                offerSeconds % 60;
+
+
+            document.getElementById(
+                "days"
+            ).innerText =
+                String(days)
+                    .padStart(2, "0");
+
+
+            document.getElementById(
+                "hours"
+            ).innerText =
+                String(hours)
+                    .padStart(2, "0");
+
+
+            document.getElementById(
+                "minutes"
+            ).innerText =
+                String(minutes)
+                    .padStart(2, "0");
+
+
+            document.getElementById(
+                "seconds"
+            ).innerText =
+                String(seconds)
+                    .padStart(2, "0");
+
+
+            offerSeconds--;
+
+        }
+
+
+        setInterval(
+            updateCountdown,
+            1000
+        );
+
+
+        /* =========================================================
+           MINI GAME
+        ========================================================= */
+
+        const canvas =
+            document.getElementById(
+                "gameCanvas"
+            );
+
+
+        const ctx =
+            canvas.getContext("2d");
+
+
+        let gameRunning = false;
+
+        let score = 0;
+
+        let gameTime = 20;
+
+        let target = {
+
+            x: 150,
+
+            y: 150,
+
+            size: 34
+
+        };
+
+
+        let gameMovementInterval;
+
+        let gameClockInterval;
+
+
+        function resizeCanvas() {
+
+            const rectangle =
+                canvas.getBoundingClientRect();
+
+
+            const ratio =
+                window.devicePixelRatio ||
+                1;
+
+
+            canvas.width =
+                rectangle.width *
+                ratio;
+
+
+            canvas.height =
+                rectangle.height *
+                ratio;
+
+
+            ctx.setTransform(
+                ratio,
+                0,
+                0,
+                ratio,
+                0,
+                0
+            );
+
+        }
+
+
+        window.addEventListener(
+            "resize",
+            resizeCanvas
+        );
+
+
+        resizeCanvas();
+
+
+        function randomTarget() {
+
+            const rectangle =
+                canvas.getBoundingClientRect();
+
+
+            target.size = 34;
+
+
+            target.x =
+                Math.random() *
+                (
+                    rectangle.width -
+                    target.size -
+                    10
+                ) +
+                5;
+
+
+            target.y =
+                Math.random() *
+                (
+                    rectangle.height -
+                    target.size -
+                    10
+                ) +
+                5;
+
+        }
+
+
+        function drawGame() {
+
+            const rectangle =
+                canvas.getBoundingClientRect();
+
+
+            ctx.clearRect(
+                0,
+                0,
+                rectangle.width,
+                rectangle.height
+            );
+
+
+            const background =
+                ctx.createLinearGradient(
+                    0,
+                    0,
+                    0,
+                    rectangle.height
+                );
+
+
+            background.addColorStop(
+                0,
+                "#0e131d"
+            );
+
+
+            background.addColorStop(
+                1,
+                "#080a10"
+            );
+
+
+            ctx.fillStyle =
+                background;
+
+
+            ctx.fillRect(
+                0,
+                0,
+                rectangle.width,
+                rectangle.height
+            );
+
+
+            if (gameRunning) {
+
+                ctx.shadowColor =
+                    "#00e5ff";
+
+
+                ctx.shadowBlur = 20;
+
+
+                ctx.fillStyle =
+                    "#00e5ff";
+
+
+                ctx.beginPath();
+
+                ctx.arc(
+
+                    target.x +
+                        target.size / 2,
+
+                    target.y +
+                        target.size / 2,
+
+                    target.size / 2,
+
+                    0,
+
+                    Math.PI * 2
+
+                );
+
+
+                ctx.fill();
+
+
+                ctx.shadowBlur = 0;
+
+
+                ctx.fillStyle =
+                    "#071017";
+
+
+                ctx.font =
+                    "bold 14px Arial";
+
+
+                ctx.textAlign =
+                    "center";
+
+
+                ctx.textBaseline =
+                    "middle";
+
+
+                ctx.fillText(
+
+                    "+1",
+
+                    target.x +
+                        target.size / 2,
+
+                    target.y +
+                        target.size / 2
+
+                );
+
+            }
+
+            else {
+
+                ctx.fillStyle =
+                    "#9ba4b8";
+
+
+                ctx.font =
+                    "bold 20px Arial";
+
+
+                ctx.textAlign =
+                    "center";
+
+
+                ctx.fillText(
+
+                    "Comienza el juego",
+
+                    rectangle.width / 2,
+
+                    rectangle.height / 2
+
+                );
+
+            }
+
+        }
+
+
+        function startGame() {
+
+            if (gameRunning) {
+
+                return;
+
+            }
+
+
+            score = 0;
+
+            gameTime = 20;
+
+            gameRunning = true;
+
+
+            document.getElementById(
+                "score"
+            ).innerText = score;
+
+
+            document.getElementById(
+                "gameTime"
+            ).innerText =
+                gameTime;
+
+
+            document.getElementById(
+                "couponResult"
+            ).style.display =
+                "none";
+
+
+            document.getElementById(
+                "gameMessage"
+            ).innerText =
+                "Haz clic en los objetivos.";
+
+
+            randomTarget();
+
+            drawGame();
+
+
+            clearInterval(
+                gameMovementInterval
+            );
+
+
+            clearInterval(
+                gameClockInterval
+            );
+
+
+            gameMovementInterval =
+                setInterval(
+                    () => {
+
+                        randomTarget();
+
+                        drawGame();
+
+                    },
+                    700
+                );
+
+
+            gameClockInterval =
+                setInterval(
+                    () => {
+
+                        gameTime--;
+
+
+                        document.getElementById(
+                            "gameTime"
+                        ).innerText =
+                            gameTime;
+
+
+                        if (
+                            gameTime <= 0
+                        ) {
+
+                            endGame();
+
+                        }
+
+                    },
+                    1000
+                );
+
+        }
+
+
+        canvas.addEventListener(
+            "click",
+            function(event) {
+
+                if (!gameRunning) {
+
+                    return;
+
+                }
+
+
+                const rectangle =
+                    canvas.getBoundingClientRect();
+
+
+                const clickX =
+                    event.clientX -
+                    rectangle.left;
+
+
+                const clickY =
+                    event.clientY -
+                    rectangle.top;
+
+
+                const centerX =
+                    target.x +
+                    target.size / 2;
+
+
+                const centerY =
+                    target.y +
+                    target.size / 2;
+
+
+                const distance =
+                    Math.sqrt(
+
+                        Math.pow(
+                            clickX -
+                            centerX,
+                            2
+                        ) +
+
+                        Math.pow(
+                            clickY -
+                            centerY,
+                            2
+                        )
+
+                    );
+
+
+                if (
+                    distance <=
+                    target.size
+                ) {
+
+                    score++;
+
+
+                    document.getElementById(
+                        "score"
+                    ).innerText =
+                        score;
+
+
+                    randomTarget();
+
+                    drawGame();
+
+                }
+
+            }
+        );
+
+
+        function endGame() {
+
+            gameRunning = false;
+
+
+            clearInterval(
+                gameMovementInterval
+            );
+
+
+            clearInterval(
+                gameClockInterval
+            );
+
+
+            drawGame();
+
+
+            let coupon = null;
+
+
+            if (score >= 35) {
+
+                coupon = "GZ20";
+
+            }
+
+            else if (score >= 25) {
+
+                coupon = "GZ15";
+
+            }
+
+            else if (score >= 15) {
+
+                coupon = "GZ10";
+
+            }
+
+
+            const result =
+                document.getElementById(
+                    "couponResult"
+                );
+
+
+            result.style.display =
+                "block";
+
+
+            if (coupon) {
+
+                const percent =
+                    couponCodes[coupon];
+
+
+                result.innerHTML = `
+
+                    Felicidades.
+
+                    <br><br>
+
+                    Tu codigo es:
+
+                    <br>
+
+                    <strong>
+                        ${coupon}
+                    </strong>
+
+                    <br>
+
+                    ${percent}%
+                    de descuento.
+
+                `;
+
+
+                document.getElementById(
+                    "gameMessage"
+                ).innerText =
+                    "Puntaje final: " +
+                    score;
+
+            }
+
+            else {
+
+                result.innerHTML = `
+
+                    Sigue intentando.
+
+                    <br><br>
+
+                    Necesitas al menos
+                    15 puntos para conseguir
+                    un cupon.
+
+                `;
+
+
+                document.getElementById(
+                    "gameMessage"
+                ).innerText =
+                    "Puntaje final: " +
+                    score;
+
+            }
+
+        }
+
+
+        /* =========================================================
+           INITIALIZATION
+        ========================================================= */
+
+        renderProducts();
+
+        renderCart();
+
+        updateCountdown();
+
+        drawGame();
+
+
+        /* =========================================================
+           CLOSE MODAL OUTSIDE
+        ========================================================= */
+
+        document.getElementById(
+            "productModal"
+        ).addEventListener(
+            "click",
+            function(event) {
+
+                if (
+                    event.target === this
+                ) {
+
+                    closeModal();
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
